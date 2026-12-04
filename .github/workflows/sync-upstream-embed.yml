@@ -120,16 +120,3 @@ jobs:
           git commit -s -m "build: include pre-built assets for Go module compatibility (${{ steps.target.outputs.upstream_tag }})"
           git tag "${{ steps.target.outputs.embed_tag }}"
           git push origin "refs/tags/${{ steps.target.outputs.embed_tag }}"
-
-      - name: Notify caddy-anubis (repository_dispatch)
-        if: steps.target.outputs.skip == 'false'
-        uses: peter-evans/repository-dispatch@v3
-        with:
-          token: ${{ secrets.CADDY_ANUBIS_PAT }}
-          repository: hui1601/caddy-anubis
-          event-type: anubis-embed-updated
-          client-payload: |
-            {
-              "upstream_tag": "${{ steps.target.outputs.upstream_tag }}",
-              "embed_tag": "${{ steps.target.outputs.embed_tag }}"
-            }
