@@ -85,30 +85,49 @@ jobs:
           node-version: "lts/*"
           cache: "npm"
 
+      - name: Setup Rust
+        if: steps.target.outputs.skip == 'false'
+        uses: actions-rust-lang/setup-rust-toolchain@v2
+        with:
+          cache: false
+          target: wasm32-unknown-unknown
+
+      - name: Setup wasmtime
+        if: steps.target.outputs.skip == 'false'
+        uses: bytecodealliance/actions/wasmtime/setup@v1
+
       - name: Install dependencies
         if: steps.target.outputs.skip == 'false'
         run: |
           npm ci
           npm install -g esbuild postcss-cli postcss
 
+      # npm run assets is upstream's canonical chain (generate, wasm,
+      # wasm2js, web, xess), so new upstream asset steps are picked up
+      # automatically. Since v1.28 the wasm/wasm2js outputs are required
+      # or web/build.sh cannot resolve ../gen/wasm2js/*.wasm.js.
       - name: Build assets
         if: steps.target.outputs.skip == 'false'
-        run: |
-          go generate ./...
-          ./web/build.sh
-          ./xess/build.sh
+        run: npm run assets
 
       - name: Remove .gitignore entries blocking embed assets
         if: steps.target.outputs.skip == 'false'
         run: |
-          # Root .gitignore: remove locale json ignore
-          sed -i '/^web\/static\/locales\/\*\.json$/d' .gitignore
+          # Root .gitignore: unignore locale json and wasm artifacts
+          sed -i \
+            -e '/^web\/static\/locales\/\*\.json$/d' \
+            -e '/^web\/static\/wasm\/baseline\/\*\.wasm$/d' \
+            -e '/^web\/static\/wasm\/simd128\/\*\.wasm$/d' \
+            .gitignore
 
           # web/static/js/.gitignore: remove wildcard that blocks built JS
           rm -f web/static/js/.gitignore
 
           # lib/challenge/preact/static/.gitignore: remove app.js ignore
           rm -f lib/challenge/preact/static/.gitignore
+
+          # lib/challenge/challengepage/static/.gitignore: remove bootstrap.mjs ignore
+          rm -f lib/challenge/challengepage/static/.gitignore
 
           # xess/.gitignore: remove xess.min.css ignore
           sed -i 's/^xess\.min\.css$//' xess/.gitignore
