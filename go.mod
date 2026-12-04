@@ -1,4 +1,4 @@
-module github.com/TecharoHQ/anubis
+module github.com/X-rays5/anubis
 
 go 1.27.3
 

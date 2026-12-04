@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TecharoHQ/anubis/lib/store"
-	"github.com/TecharoHQ/anubis/lib/store/memory"
+	"github.com/X-rays5/anubis/lib/store"
+	"github.com/X-rays5/anubis/lib/store/memory"
 )
 
 func TestJSON(t *testing.T) {

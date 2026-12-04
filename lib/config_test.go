@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/TecharoHQ/anubis"
-	"github.com/TecharoHQ/anubis/lib/geoip/geoiptest"
-	"github.com/TecharoHQ/anubis/lib/policy"
+	"github.com/X-rays5/anubis"
+	"github.com/X-rays5/anubis/lib/geoip/geoiptest"
+	"github.com/X-rays5/anubis/lib/policy"
 )
 
 func TestInvalidChallengeMethod(t *testing.T) {

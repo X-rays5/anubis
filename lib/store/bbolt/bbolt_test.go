@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TecharoHQ/anubis/lib/store/storetest"
+	"github.com/X-rays5/anubis/lib/store/storetest"
 	"go.etcd.io/bbolt"
 )
 

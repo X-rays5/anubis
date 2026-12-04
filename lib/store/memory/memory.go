@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/TecharoHQ/anubis/decaymap"
-	"github.com/TecharoHQ/anubis/lib/store"
+	"github.com/X-rays5/anubis/decaymap"
+	"github.com/X-rays5/anubis/lib/store"
 )
 
 type factory struct{}

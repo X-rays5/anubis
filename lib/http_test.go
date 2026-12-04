@@ -6,9 +6,9 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/TecharoHQ/anubis"
-	"github.com/TecharoHQ/anubis/internal"
-	"github.com/TecharoHQ/anubis/lib/policy"
+	"github.com/X-rays5/anubis"
+	"github.com/X-rays5/anubis/internal"
+	"github.com/X-rays5/anubis/lib/policy"
 )
 
 func TestSetCookie(t *testing.T) {

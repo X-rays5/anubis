@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TecharoHQ/anubis/web"
+	"github.com/X-rays5/anubis/web"
 	"github.com/tetratelabs/wazero"
 )
 

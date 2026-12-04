@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TecharoHQ/anubis/lib/config"
+	"github.com/X-rays5/anubis/lib/config"
 )
 
 func TestMetricsPprofCmdlineExposedWithoutAuthentication(t *testing.T) {

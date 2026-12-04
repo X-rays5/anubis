@@ -4,7 +4,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/TecharoHQ/anubis/lib/config"
+	"github.com/X-rays5/anubis/lib/config"
 )
 
 func TestPolicyRejectsAmbiguousPaths(t *testing.T) {

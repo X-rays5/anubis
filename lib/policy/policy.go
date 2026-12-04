@@ -10,17 +10,17 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/TecharoHQ/anubis/internal"
-	"github.com/TecharoHQ/anubis/internal/dns"
-	"github.com/TecharoHQ/anubis/lib/config"
-	"github.com/TecharoHQ/anubis/lib/geoip"
-	"github.com/TecharoHQ/anubis/lib/policy/checker"
-	"github.com/TecharoHQ/anubis/lib/store"
+	"github.com/X-rays5/anubis/internal"
+	"github.com/X-rays5/anubis/internal/dns"
+	"github.com/X-rays5/anubis/lib/config"
+	"github.com/X-rays5/anubis/lib/geoip"
+	"github.com/X-rays5/anubis/lib/policy/checker"
+	"github.com/X-rays5/anubis/lib/store"
 	"github.com/fahedouch/go-logrotate"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promauto"
 
-	_ "github.com/TecharoHQ/anubis/lib/store/all"
+	_ "github.com/X-rays5/anubis/lib/store/all"
 )
 
 // LogRotateTimeFormat is the timestamp a rotated log file is named after.

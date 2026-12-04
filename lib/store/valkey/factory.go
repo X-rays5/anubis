@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/TecharoHQ/anubis/internal"
-	"github.com/TecharoHQ/anubis/lib/store"
+	"github.com/X-rays5/anubis/internal"
+	"github.com/X-rays5/anubis/lib/store"
 	valkey "github.com/redis/go-redis/v9"
 	"github.com/redis/go-redis/v9/maintnotifications"
 )

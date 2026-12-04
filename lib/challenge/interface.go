@@ -7,9 +7,9 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/TecharoHQ/anubis/lib/config"
-	"github.com/TecharoHQ/anubis/lib/policy"
-	"github.com/TecharoHQ/anubis/lib/store"
+	"github.com/X-rays5/anubis/lib/config"
+	"github.com/X-rays5/anubis/lib/policy"
+	"github.com/X-rays5/anubis/lib/store"
 	"github.com/a-h/templ"
 )
 

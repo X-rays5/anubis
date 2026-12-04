@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/TecharoHQ/anubis/internal"
+	"github.com/X-rays5/anubis/internal"
 	"github.com/facebookgo/flagenv"
 )
 

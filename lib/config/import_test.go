@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/TecharoHQ/anubis/data"
+	"github.com/X-rays5/anubis/data"
 )
 
 func TestGlobMatch(t *testing.T) {

@@ -4,9 +4,9 @@ import (
 	"log/slog"
 	"testing"
 
-	"github.com/TecharoHQ/anubis/lib/challenge"
-	"github.com/TecharoHQ/anubis/lib/config"
-	"github.com/TecharoHQ/anubis/lib/policy"
+	"github.com/X-rays5/anubis/lib/challenge"
+	"github.com/X-rays5/anubis/lib/config"
+	"github.com/X-rays5/anubis/lib/policy"
 )
 
 func TestHydrateChallengeRulePreservesPolicy(t *testing.T) {

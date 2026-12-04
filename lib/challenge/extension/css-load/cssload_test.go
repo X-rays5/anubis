@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/TecharoHQ/anubis"
+	"github.com/X-rays5/anubis"
 
-	"github.com/TecharoHQ/anubis/lib/challenge"
-	"github.com/TecharoHQ/anubis/lib/store/memory"
+	"github.com/X-rays5/anubis/lib/challenge"
+	"github.com/X-rays5/anubis/lib/store/memory"
 	"github.com/google/uuid"
 	"github.com/neilotoole/slogt/v2"
 )

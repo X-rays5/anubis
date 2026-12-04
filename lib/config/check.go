@@ -8,7 +8,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/TecharoHQ/anubis/lib/checker"
+	"github.com/X-rays5/anubis/lib/checker"
 )
 
 var (

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/TecharoHQ/anubis/test/cmd/cipra/internal"
+	"github.com/X-rays5/anubis/test/cmd/cipra/internal"
 	"github.com/facebookgo/flagenv"
 )
 

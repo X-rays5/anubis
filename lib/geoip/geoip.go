@@ -18,7 +18,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/TecharoHQ/anubis/lib/config"
+	"github.com/X-rays5/anubis/lib/config"
 	"github.com/oschwald/maxminddb-golang/v2"
 )
 

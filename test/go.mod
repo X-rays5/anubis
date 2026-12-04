@@ -1,11 +1,11 @@
-module github.com/TecharoHQ/anubis/test
+module github.com/X-rays5/anubis/test
 
 go 1.27.3
 
-replace github.com/TecharoHQ/anubis => ..
+replace github.com/X-rays5/anubis => ..
 
 require (
-	github.com/TecharoHQ/anubis v1.27.0
+	github.com/X-rays5/anubis v1.27.0
 	github.com/docker/docker v28.5.2+incompatible
 	github.com/facebookgo/flagenv v0.0.0-20160425205200-fcd59fca7456
 	github.com/google/uuid v1.6.0
@@ -108,6 +108,6 @@ require (
 )
 
 tool (
-	github.com/TecharoHQ/anubis/cmd/anubis
+	github.com/X-rays5/anubis/cmd/anubis
 	github.com/jsha/minica
 )

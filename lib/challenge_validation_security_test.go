@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/TecharoHQ/anubis/internal"
-	"github.com/TecharoHQ/anubis/lib/challenge"
+	"github.com/X-rays5/anubis/internal"
+	"github.com/X-rays5/anubis/lib/challenge"
 )
 
 type failingChallenge struct {

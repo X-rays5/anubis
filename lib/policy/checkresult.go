@@ -3,7 +3,7 @@ package policy
 import (
 	"log/slog"
 
-	"github.com/TecharoHQ/anubis/lib/config"
+	"github.com/X-rays5/anubis/lib/config"
 )
 
 type CheckResult struct {

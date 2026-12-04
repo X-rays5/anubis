@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/TecharoHQ/anubis"
+	"github.com/X-rays5/anubis"
 )
 
 var (

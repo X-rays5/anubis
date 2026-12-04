@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TecharoHQ/anubis/lib/store"
+	"github.com/X-rays5/anubis/lib/store"
 )
 
 func TestStoreCapacity(t *testing.T) {

@@ -13,7 +13,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/TecharoHQ/anubis/lib/config"
+	"github.com/X-rays5/anubis/lib/config"
 
 	"sigs.k8s.io/yaml"
 )

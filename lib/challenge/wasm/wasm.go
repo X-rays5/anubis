@@ -8,10 +8,10 @@ import (
 	"net/http"
 	"strconv"
 
-	chall "github.com/TecharoHQ/anubis/lib/challenge"
-	"github.com/TecharoHQ/anubis/lib/localization"
-	"github.com/TecharoHQ/anubis/wasm"
-	"github.com/TecharoHQ/anubis/web"
+	chall "github.com/X-rays5/anubis/lib/challenge"
+	"github.com/X-rays5/anubis/lib/localization"
+	"github.com/X-rays5/anubis/wasm"
+	"github.com/X-rays5/anubis/web"
 	"github.com/a-h/templ"
 )
 

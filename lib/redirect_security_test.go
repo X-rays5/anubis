@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/TecharoHQ/anubis"
-	"github.com/TecharoHQ/anubis/lib/policy"
+	"github.com/X-rays5/anubis"
+	"github.com/X-rays5/anubis/lib/policy"
 )
 
 func TestRedirectSecurity(t *testing.T) {

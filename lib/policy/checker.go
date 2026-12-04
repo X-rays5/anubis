@@ -9,8 +9,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/TecharoHQ/anubis/internal"
-	"github.com/TecharoHQ/anubis/lib/policy/checker"
+	"github.com/X-rays5/anubis/internal"
+	"github.com/X-rays5/anubis/lib/policy/checker"
 	"github.com/gaissmai/bart"
 )
 

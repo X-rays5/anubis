@@ -4,8 +4,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/TecharoHQ/anubis"
-	"github.com/TecharoHQ/anubis/lib/config"
+	"github.com/X-rays5/anubis"
+	"github.com/X-rays5/anubis/lib/config"
 )
 
 func TestPageCache(t *testing.T) {

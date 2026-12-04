@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/TecharoHQ/anubis/lib/config"
-	"github.com/TecharoHQ/anubis/lib/store/bbolt"
-	"github.com/TecharoHQ/anubis/lib/store/valkey"
+	"github.com/X-rays5/anubis/lib/config"
+	"github.com/X-rays5/anubis/lib/store/bbolt"
+	"github.com/X-rays5/anubis/lib/store/valkey"
 )
 
 func TestStoreValid(t *testing.T) {

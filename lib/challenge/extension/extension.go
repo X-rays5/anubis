@@ -6,8 +6,8 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/TecharoHQ/anubis/lib/challenge"
-	"github.com/TecharoHQ/anubis/lib/store"
+	"github.com/X-rays5/anubis/lib/challenge"
+	"github.com/X-rays5/anubis/lib/store"
 	"github.com/a-h/templ"
 )
 

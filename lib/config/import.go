@@ -10,8 +10,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/TecharoHQ/anubis/data"
-	"github.com/TecharoHQ/anubis/internal/multifile"
+	"github.com/X-rays5/anubis/data"
+	"github.com/X-rays5/anubis/internal/multifile"
 	"github.com/fvbommel/sortorder"
 	"github.com/goreleaser/fileglob"
 	"k8s.io/apimachinery/pkg/util/yaml"

@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/TecharoHQ/anubis/lib/store/storetest"
+	"github.com/X-rays5/anubis/lib/store/storetest"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
 )

@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TecharoHQ/anubis/internal/iplist"
+	"github.com/X-rays5/anubis/internal/iplist"
 
-	"github.com/TecharoHQ/anubis"
-	"github.com/TecharoHQ/anubis/lib/config"
+	"github.com/X-rays5/anubis"
+	"github.com/X-rays5/anubis/lib/config"
 	"github.com/gaissmai/bart"
 )
 

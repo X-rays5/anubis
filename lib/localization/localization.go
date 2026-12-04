@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/TecharoHQ/anubis"
+	"github.com/X-rays5/anubis"
 	"github.com/nicksnyder/go-i18n/v2/i18n"
 	"golang.org/x/text/language"
 )

@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/TecharoHQ/anubis"
-	libanubis "github.com/TecharoHQ/anubis/lib"
+	"github.com/X-rays5/anubis"
+	libanubis "github.com/X-rays5/anubis/lib"
 	"github.com/mxschmitt/playwright-go"
 )
 

@@ -9,9 +9,9 @@ import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
 import (
-	"github.com/TecharoHQ/anubis"
-	"github.com/TecharoHQ/anubis/lib/challenge/challengepage"
-	"github.com/TecharoHQ/anubis/lib/localization"
+	"github.com/X-rays5/anubis"
+	"github.com/X-rays5/anubis/lib/challenge/challengepage"
+	"github.com/X-rays5/anubis/lib/localization"
 )
 
 func page(localizer *localization.SimpleLocalizer) templ.Component {

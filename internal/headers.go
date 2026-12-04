@@ -11,7 +11,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/TecharoHQ/anubis"
+	"github.com/X-rays5/anubis"
 	"github.com/sebest/xff"
 )
 

@@ -12,8 +12,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/TecharoHQ/anubis/internal"
-	"github.com/TecharoHQ/anubis/lib/config"
+	"github.com/X-rays5/anubis/internal"
+	"github.com/X-rays5/anubis/lib/config"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	healthv1 "google.golang.org/grpc/health/grpc_health_v1"
 )

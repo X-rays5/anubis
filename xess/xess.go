@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"path/filepath"
 
-	"github.com/TecharoHQ/anubis"
-	"github.com/TecharoHQ/anubis/internal"
+	"github.com/X-rays5/anubis"
+	"github.com/X-rays5/anubis/internal"
 )
 
 var (

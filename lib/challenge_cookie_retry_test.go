@@ -6,8 +6,8 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/TecharoHQ/anubis"
-	"github.com/TecharoHQ/anubis/internal"
+	"github.com/X-rays5/anubis"
+	"github.com/X-rays5/anubis/internal"
 )
 
 // passChallengeCookie submits a solved zero difficulty challenge, optionally
