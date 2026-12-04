@@ -65,10 +65,55 @@ jobs:
         if: steps.target.outputs.skip == 'true'
         run: echo "Already up to date" && exit 0
 
-      - name: Checkout upstream tag
+      - name: Merge upstream tag into main
         if: steps.target.outputs.skip == 'false'
         run: |
-          git checkout "tags/${{ steps.target.outputs.upstream_tag }}" -b "embed/${{ steps.target.outputs.upstream_tag }}"
+          TAG="${{ steps.target.outputs.upstream_tag }}"
+
+          git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null || {
+            echo "::error::upstream tag ${TAG} not found"
+            exit 1
+          }
+
+          # Base the sync on the fork's main and merge the upstream tag into
+          # it, so the fork's history (including this workflow) is preserved.
+          git fetch origin main
+          git checkout -B sync-main FETCH_HEAD
+          BASE_SHA=$(git rev-parse HEAD)
+
+          # Modify/delete conflicts are expected: this fork deletes upstream's
+          # CI workflows and the .gitignore files hiding generated assets.
+          git merge --no-edit --no-ff --no-commit "tags/${TAG}" || true
+
+          # Keep the fork's .github tree so the pushed workflows match main;
+          # GITHUB_TOKEN cannot be granted the `workflows` permission.
+          rm -rf .github
+          git checkout "$BASE_SHA" -- .github
+
+          # The fork intentionally deletes these; resolve in favour of that.
+          git rm -q -f --ignore-unmatch \
+            web/static/js/.gitignore \
+            lib/challenge/preact/static/.gitignore \
+            lib/challenge/challengepage/static/.gitignore
+          git add -A
+
+          unmerged=$(git diff --name-only --diff-filter=U)
+          if [ -n "$unmerged" ]; then
+            echo "::error::Unexpected merge conflicts outside .github:"
+            echo "$unmerged"
+            exit 1
+          fi
+
+          if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+            git commit -s -m "Merge upstream ${TAG} into main"
+          fi
+
+          # Guard against a fatal (non-conflict) merge failure leaving the old
+          # main checked out: the upstream tag must be in the result.
+          if ! git merge-base --is-ancestor "refs/tags/${TAG}" HEAD; then
+            echo "::error::upstream tag ${TAG} is not contained in the merge result"
+            exit 1
+          fi
 
       - name: Setup Go
         if: steps.target.outputs.skip == 'false'
@@ -135,21 +180,16 @@ jobs:
           # xess/.gitignore: remove xess.min.css ignore
           sed -i 's/^xess\.min\.css$//' xess/.gitignore
 
-      # GitHub rejects any push whose .github/workflows/ differs from the
-      # remote branch's, and GITHUB_TOKEN cannot be granted the `workflows`
-      # permission. The upstream tag's tree carries upstream's workflows, so
-      # restore the fork's own .github directory (as on main) before tagging.
-      - name: Use fork's .github directory
-        if: steps.target.outputs.skip == 'false'
-        run: |
-          git fetch origin main
-          rm -rf .github
-          git checkout FETCH_HEAD -- .github
-
-      - name: Commit and tag
+      - name: Commit assets, tag, and sync main
         if: steps.target.outputs.skip == 'false'
         run: |
           git add -A
-          git commit -s -m "build: include pre-built assets for Go module compatibility (${{ steps.target.outputs.upstream_tag }})"
+          if ! git diff --cached --quiet; then
+            git commit -s -m "build: include pre-built assets for Go module compatibility (${{ steps.target.outputs.upstream_tag }})"
+          fi
           git tag "${{ steps.target.outputs.embed_tag }}"
+
+          # Advance main first so the tag points at a commit on main; the tag
+          # push then carries the same .github/workflows as the remote branch.
+          git push origin "HEAD:refs/heads/main"
           git push origin "refs/tags/${{ steps.target.outputs.embed_tag }}"
