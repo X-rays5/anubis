@@ -52,12 +52,25 @@ jobs:
           echo "upstream_tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "embed_tag=${EMBED_TAG}" >> "$GITHUB_OUTPUT"
 
-          # Check if embed tag already exists
+          git fetch origin main
+
           if git rev-parse "refs/tags/${EMBED_TAG}" >/dev/null 2>&1; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::${EMBED_TAG} already exists, skipping"
+            # Nothing to do if main already contains the embed tag (normal
+            # steady state) or the upstream tag (one-off backfill where the
+            # published tag predates main syncing and must not be moved).
+            if git merge-base --is-ancestor "refs/tags/${EMBED_TAG}" origin/main ||
+               git merge-base --is-ancestor "refs/tags/${TAG}" origin/main; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "tag_exists=true" >> "$GITHUB_OUTPUT"
+              echo "::notice::${EMBED_TAG} already exists and main is synced, skipping"
+            else
+              echo "skip=false" >> "$GITHUB_OUTPUT"
+              echo "tag_exists=true" >> "$GITHUB_OUTPUT"
+              echo "::notice::${EMBED_TAG} exists but is not on main; syncing main without re-tagging"
+            fi
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "tag_exists=false" >> "$GITHUB_OUTPUT"
             echo "::notice::Will create ${EMBED_TAG} from ${TAG}"
           fi
 
@@ -187,9 +200,16 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -s -m "build: include pre-built assets for Go module compatibility (${{ steps.target.outputs.upstream_tag }})"
           fi
-          git tag "${{ steps.target.outputs.embed_tag }}"
+
+          # Never move an existing tag: proxy.golang.org caches module
+          # checksums, and re-tagging would break consumers.
+          if [ "${{ steps.target.outputs.tag_exists }}" = "false" ]; then
+            git tag "${{ steps.target.outputs.embed_tag }}"
+          fi
 
           # Advance main first so the tag points at a commit on main; the tag
           # push then carries the same .github/workflows as the remote branch.
           git push origin "HEAD:refs/heads/main"
-          git push origin "refs/tags/${{ steps.target.outputs.embed_tag }}"
+          if [ "${{ steps.target.outputs.tag_exists }}" = "false" ]; then
+            git push origin "refs/tags/${{ steps.target.outputs.embed_tag }}"
+          fi
