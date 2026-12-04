@@ -13,11 +13,6 @@ on:
 
 permissions:
   contents: write
-  # The embed tag is cut from an upstream tag, whose tree contains upstream's
-  # .github/workflows/* files. Pushing it with GITHUB_TOKEN needs this, or
-  # GitHub rejects the tag ("refusing to allow a GitHub App to create or
-  # update workflow ... without `workflows` permission").
-  workflows: write
 
 jobs:
   sync:
@@ -139,6 +134,17 @@ jobs:
 
           # xess/.gitignore: remove xess.min.css ignore
           sed -i 's/^xess\.min\.css$//' xess/.gitignore
+
+      # GitHub rejects any push whose .github/workflows/ differs from the
+      # remote branch's, and GITHUB_TOKEN cannot be granted the `workflows`
+      # permission. The upstream tag's tree carries upstream's workflows, so
+      # restore the fork's own .github directory (as on main) before tagging.
+      - name: Use fork's .github directory
+        if: steps.target.outputs.skip == 'false'
+        run: |
+          git fetch origin main
+          rm -rf .github
+          git checkout FETCH_HEAD -- .github
 
       - name: Commit and tag
         if: steps.target.outputs.skip == 'false'
