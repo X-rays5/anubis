@@ -13,6 +13,11 @@ on:
 
 permissions:
   contents: write
+  # The embed tag is cut from an upstream tag, whose tree contains upstream's
+  # .github/workflows/* files. Pushing it with GITHUB_TOKEN needs this, or
+  # GitHub rejects the tag ("refusing to allow a GitHub App to create or
+  # update workflow ... without `workflows` permission").
+  workflows: write
 
 jobs:
   sync:
