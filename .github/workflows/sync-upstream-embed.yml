@@ -90,6 +90,9 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           cache: false
+          # The action defaults to build.warnings=deny; upstream code has
+          # benign cargo warnings (e.g. unused dependency) we cannot fix here.
+          build-warnings: warn
           target: wasm32-unknown-unknown
 
       - name: Setup wasmtime
