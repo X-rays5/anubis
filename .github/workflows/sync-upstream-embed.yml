@@ -48,30 +48,62 @@ jobs:
             exit 1
           fi
 
-          EMBED_TAG="${TAG}-embed"
+          git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null || {
+            echo "::error::upstream tag ${TAG} not found"
+            exit 1
+          }
+
           echo "upstream_tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+          # The embed release is published under the fork's own module path
+          # (github.com/X-rays5/anubis) so consumers can require it directly
+          # instead of using a replace directive. Tags made before this rename
+          # (e.g. v1.28.2-embed) contain the old module, and their versions are
+          # already cached by proxy.golang.org, so a free ".N" version is used
+          # for those upstream releases.
+          EMBED_TAG="${TAG}-embed"
+          RENAMED_TAG=""
+          if git rev-parse -q --verify "refs/tags/${EMBED_TAG}" >/dev/null; then
+            candidate="${EMBED_TAG}"
+            n=0
+            while git rev-parse -q --verify "refs/tags/${candidate}" >/dev/null; do
+              if [ "$(git show "refs/tags/${candidate}:go.mod" 2>/dev/null | head -n 1)" = "module github.com/X-rays5/anubis" ]; then
+                RENAMED_TAG="${candidate}"
+                break
+              fi
+              n=$((n + 1))
+              candidate="${TAG}-embed.${n}"
+            done
+            if [ -z "$RENAMED_TAG" ]; then
+              EMBED_TAG="${candidate}"
+            fi
+          fi
+
+          if [ -n "$RENAMED_TAG" ]; then
+            EMBED_TAG="${RENAMED_TAG}"
+            echo "embed_tag_exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "embed_tag_exists=false" >> "$GITHUB_OUTPUT"
+          fi
           echo "embed_tag=${EMBED_TAG}" >> "$GITHUB_OUTPUT"
 
           git fetch origin main
 
-          if git rev-parse "refs/tags/${EMBED_TAG}" >/dev/null 2>&1; then
-            # Nothing to do if main already contains the embed tag (normal
-            # steady state) or the upstream tag (one-off backfill where the
-            # published tag predates main syncing and must not be moved).
-            if git merge-base --is-ancestor "refs/tags/${EMBED_TAG}" origin/main ||
-               git merge-base --is-ancestor "refs/tags/${TAG}" origin/main; then
-              echo "skip=true" >> "$GITHUB_OUTPUT"
-              echo "tag_exists=true" >> "$GITHUB_OUTPUT"
-              echo "::notice::${EMBED_TAG} already exists and main is synced, skipping"
-            else
-              echo "skip=false" >> "$GITHUB_OUTPUT"
-              echo "tag_exists=true" >> "$GITHUB_OUTPUT"
-              echo "::notice::${EMBED_TAG} exists but is not on main; syncing main without re-tagging"
-            fi
+          main_synced=false
+          if git merge-base --is-ancestor "refs/tags/${TAG}" origin/main; then
+            main_synced=true
+          fi
+
+          if [ "$main_synced" = true ] && [ -n "$RENAMED_TAG" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::${EMBED_TAG} is published and main is synced, skipping"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
-            echo "tag_exists=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Will create ${EMBED_TAG} from ${TAG}"
+            if [ -n "$RENAMED_TAG" ]; then
+              echo "::notice::main does not contain ${TAG}; syncing main without re-tagging"
+            else
+              echo "::notice::Will create ${EMBED_TAG} from ${TAG}"
+            fi
           fi
 
       - name: Stop if already synced
@@ -201,15 +233,31 @@ jobs:
             git commit -s -m "build: include pre-built assets for Go module compatibility (${{ steps.target.outputs.upstream_tag }})"
           fi
 
+          MAIN_SHA=$(git rev-parse HEAD)
+
           # Never move an existing tag: proxy.golang.org caches module
           # checksums, and re-tagging would break consumers.
-          if [ "${{ steps.target.outputs.tag_exists }}" = "false" ]; then
+          if [ "${{ steps.target.outputs.embed_tag_exists }}" = "false" ]; then
+            # Republish the module under the fork's own module path so
+            # consumers (go get, xcaddy) can require it without a replace
+            # directive. The rename lives only in the tagged commit: keeping
+            # main on the upstream module path means upstream merges never
+            # conflict over rewritten import lines.
+            grep -rlZ --exclude-dir=.git --exclude-dir=node_modules \
+              --include='*.go' --include='*.templ' \
+              'github.com/TecharoHQ/anubis' . 2>/dev/null |
+              xargs -0 -r sed -i 's#github\.com/TecharoHQ/anubis#github.com/X-rays5/anubis#g' || true
+            sed -i 's#github\.com/TecharoHQ/anubis#github.com/X-rays5/anubis#g' go.mod test/go.mod
+
+            git add -A
+            git commit -s -m "build: publish module as github.com/X-rays5/anubis (${{ steps.target.outputs.embed_tag }})"
             git tag "${{ steps.target.outputs.embed_tag }}"
           fi
 
-          # Advance main first so the tag points at a commit on main; the tag
-          # push then carries the same .github/workflows as the remote branch.
-          git push origin "HEAD:refs/heads/main"
-          if [ "${{ steps.target.outputs.tag_exists }}" = "false" ]; then
+          # Advance main first so the tag push carries the same
+          # .github/workflows as the remote branch; GITHUB_TOKEN cannot be
+          # granted the `workflows` permission.
+          git push origin "${MAIN_SHA}:refs/heads/main"
+          if [ "${{ steps.target.outputs.embed_tag_exists }}" = "false" ]; then
             git push origin "refs/tags/${{ steps.target.outputs.embed_tag }}"
           fi
